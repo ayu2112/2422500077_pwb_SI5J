@@ -66,3 +66,8 @@ $route['admin/produk/tambah']          = 'administrator/Produk_controller/tambah
 $route['admin/produk/ubah/(:num)']     = 'administrator/Produk_controller/ubah_produk/$1';
 $route['admin/produk/hapus/(:num)']    = 'administrator/Produk_controller/hapus_produk/$1';
 $route['admin/produk/hapus_gambar/(:num)/(:num)'] = 'administrator/Produk_controller/hapus_gambar/$1/$2';
+// Route Ekspedisi
+$route['admin/ekspedisi']               = 'administrator/Ekspedisi2422500077_controller/index';
+$route['admin/ekspedisi/tambah']        = 'administrator/Ekspedisi2422500077_controller/tambah_ekspedisi';
+$route['admin/ekspedisi/ubah/(:num)']   = 'administrator/Ekspedisi2422500077_controller/ubah_ekspedisi/$1';
+$route['admin/ekspedisi/hapus/(:num)']  = 'administrator/Ekspedisi2422500077_controller/hapus_ekspedisi/$1';

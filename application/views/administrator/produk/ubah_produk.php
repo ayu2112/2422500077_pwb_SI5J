@@ -1,5 +1,4 @@
 <?php
-
 /** @var array $produk */
 /** @var array $list_kategori */
 /** @var Produk_gambar_model $gambar_model */
@@ -40,7 +39,7 @@
                   <select class="form-control" name="kategori_produk" id="kategori_produk" required>
                     <option value="">-- Pilih Kategori --</option>
                     <?php foreach ($list_kategori as $kategori): ?>
-                      <option value="<?= $kategori['id_kategori'] ?>" <?= ($produk['categori_id'] == $kategori['id_kategori']) ? 'selected' : '' ?>>
+                      <option value="<?= $kategori['id_kategori'] ?>" <?= (isset($produk['id_kategori']) && $produk['id_kategori'] == $kategori['id_kategori']) ? 'selected' : '' ?>>
                         <?= $kategori['nama'] ?>
                       </option>
                     <?php endforeach ?>
@@ -65,14 +64,13 @@
                   <input class="form-control-file" type="file" id="gambar_produk" name="gambar_produk[]" multiple>
                 </div>
 
-                <!-- TAMPILKAN GAMBAR PRODUK & TOMBOL HAPUS (Solusi Tugas Modul) -->
                 <?php $list_gambar = $gambar_model->get_by_produk_id($produk['id_produk']); ?>
                 <?php if (!empty($list_gambar)): ?>
                   <div class="row mb-3">
                     <?php foreach ($list_gambar as $gambar): ?>
                       <div class="col-md-3 mb-2">
                         <div class="card p-2 text-center">
-                          <img src="<?= base_url('uploads/produk/' . $gambar['nama_gambar']) ?>" class="img-thumbnail style=" max-height: 150px; object-fit: cover;">
+                          <img src="<?= base_url('uploads/produk/' . $gambar['nama_gambar']) ?>" class="img-thumbnail" style="max-height: 150px; object-fit: cover;">
                           <a href="<?= base_url('admin/produk/hapus_gambar/' . $gambar['id_gambar'] . '/' . $produk['id_produk']) ?>" class="btn btn-danger btn-sm mt-2" onclick="return confirm('Hapus gambar ini?')">Hapus</a>
                         </div>
                       </div>

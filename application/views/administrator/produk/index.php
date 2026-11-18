@@ -24,9 +24,9 @@
         <div class="col-lg-12">
           <div class="card">
             <div class="card-body">
-              <h5 class="card-title font-weight-bold d-block mb-3">Semua Produk</h5>
-              <div class="mb-3">
-                <a href="<?= base_url('admin/produk/tambah') ?>" class="btn btn-primary">
+              <div class="d-flex align-items-center mb-3">
+                <h5 class="card-title font-weight-bold m-0 mr-3">Semua Produk</h5>
+                <a href="<?= base_url('admin/produk/tambah') ?>" class="btn btn-primary btn-sm">
                   <i class="fa fa-plus"></i> Produk
                 </a>
               </div>
@@ -35,38 +35,36 @@
                 <?= $this->session->flashdata('message') ?>
               <?php endif ?>
 
-              <table class="table table-striped table-hover">
+              <table class="table table-bordered table-hover">
                 <thead>
                   <tr>
-                    <th>No</th>
-                    <th>Nama</th>
-                    <th>Kategori</th>
-                    <th>Harga</th>
-                    <th>Stok</th>
-                    <th>Deskripsi</th>
-                    <th width="15%">Action</th>
+                    <th width="5%">No</th>
+                    <th width="22%">Nama Produk</th>
+                    <th width="15%">Kategori</th>
+                    <th width="15%">Harga</th>
+                    <th width="8%">Stok</th>
+                    <th width="22%">Deskripsi</th>
+                    <th width="13%">Action</th>
                   </tr>
                 </thead>
                 <tbody>
                   <?php $no = 1;
-                  foreach ($list_produk as $produk): ?>
+                  foreach ($list_produk as $p): ?>
                     <tr>
-                      <td><?= $no ?></td>
-                      <td><?= $produk['pd_nama'] ?></td>
-                      <td><?= $produk['kt_nama'] ?></td>
-                      <td>Rp. <?= number_format($produk['harga']) ?></td>
-                      <td><?= $produk['stok'] ?></td>
-                      <td><?= $produk['deskripsi'] ?></td>
+                      <td class="text-center"><?= $no++ ?></td>
+                      <td><?= isset($p['pd_nama']) ? $p['pd_nama'] : $p['nama'] ?></td>
+                      <td><?= isset($p['kt_nama']) ? $p['kt_nama'] : (isset($p['kategori']) ? $p['kategori'] : '') ?></td>
+                      <td class="text-nowrap">Rp. <?= number_format($p['harga']) ?></td>
+                      <td class="text-center"><?= $p['stok'] ?></td>
+                      <td><?= $p['deskripsi'] ?></td>
                       <td>
-                        <a href="<?= base_url('admin/produk/ubah/' . $produk['id_produk']) ?>" class="badge badge-success">Ubah</a>
-                        <a href="<?= base_url('admin/produk/hapus/' . $produk['id_produk']) ?>" class="badge badge-danger" onclick="return confirm('Yakin ingin menghapus produk ini?')">Hapus</a>
+                        <a href="<?= base_url('admin/produk/ubah/' . $p['id_produk']) ?>" class="badge badge-success">Ubah</a>
+                        <a href="<?= base_url('admin/produk/hapus/' . $p['id_produk']) ?>" class="badge badge-danger" onclick="return confirm('Yakin hapus?')">Hapus</a>
                       </td>
                     </tr>
-                  <?php $no++;
-                  endforeach ?>
+                  <?php endforeach ?>
                 </tbody>
               </table>
-
             </div>
           </div>
         </div>

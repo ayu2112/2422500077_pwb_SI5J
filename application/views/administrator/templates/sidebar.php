@@ -64,6 +64,12 @@
             <p>Ekspedisi</p>
           </a>
         </li>
+        <li class="nav-item">
+          <a href="<?= base_url('admin/pesanan') ?>" class="nav-link">
+            <i class="nav-icon fas fa-shopping-bag"></i>
+            <p>Pesanan</p>
+          </a>
+        </li>
       </ul>
       </li>
 

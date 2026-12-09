@@ -11,6 +11,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
  * @property Produk_gambar_model $produk_gambar_model
  * @property Pesanan_model $pesanan_model
  * @property Pesanan_produk_model $pesanan_produk_model
+ * @property Pembayaran_model $pembayaran_model
  */
 class Pesanan_controller extends CI_Controller
 {
@@ -23,6 +24,7 @@ class Pesanan_controller extends CI_Controller
         $this->load->model('produk_gambar_model');
         $this->load->model('pesanan_model');
         $this->load->model('pesanan_produk_model');
+        $this->load->model('pembayaran_model');
 
         if (!$this->session->has_userdata('pelanggan_login')) {
             redirect('login');
@@ -57,6 +59,10 @@ class Pesanan_controller extends CI_Controller
                     $produk_data[] = $produk_item;
                 }
             }
+
+            // Cek status pembayaran pesanan ini
+            $pembayaran = $this->pembayaran_model->get_by_pesanan($id_pesanan);
+            $item['status_pembayaran'] = $pembayaran ? $pembayaran['status'] : 'Menunggu Pembayaran';
 
             $item['produk'] = $produk_data;
             $data['pesanan'][] = $item;
